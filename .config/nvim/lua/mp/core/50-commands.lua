@@ -66,6 +66,21 @@ vim.api.nvim_create_user_command('Messages', function()
     Float.new('Messages', 'log'):lines(lines)
 end, { desc = 'show message history' })
 
+vim.api.nvim_create_user_command('PackClean', function()
+    local names = {} ---@type string[]
+    for _, plugin in ipairs(vim.pack.get()) do
+        if not plugin.active then
+            names[#names + 1] = plugin.spec.name
+        end
+    end
+    if #names == 0 then
+        vim.print('no plugins to remove')
+        return
+    end
+    vim.pack.del(names)
+    vim.print('deleted plugins:\n' .. table.concat(names, '\n'))
+end, { desc = 'delete inactive plugins' })
+
 vim.api.nvim_create_user_command('SpellSort', function()
     local file = utils.path('config', 'spell', 'en.utf-8.add')
     vim.cmd('edit ' .. file)

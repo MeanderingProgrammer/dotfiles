@@ -52,6 +52,7 @@ function Float:close()
     vim.api.nvim_win_close(self.win, true)
 end
 
+---@private
 ---@param kind 'buf'
 ---@param name string
 ---@param value any
