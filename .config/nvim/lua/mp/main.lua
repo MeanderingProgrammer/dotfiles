@@ -45,7 +45,6 @@ vim.pack.add({
 
     -- QoL
     utils.gh('folke/todo-comments.nvim'),
-    utils.gh('folke/which-key.nvim'),
     utils.gh('j-hui/fidget.nvim'),
     utils.gh('lukas-reineke/indent-blankline.nvim'),
     utils.gh('nvim-lualine/lualine.nvim'),
@@ -112,7 +111,6 @@ require('mp.configs.blink')
 
 -- QoL
 require('mp.configs.todo-comments')
-require('mp.configs.which-key')
 require('mp.configs.fidget')
 require('mp.configs.indent-blankline')
 require('mp.configs.lualine')
