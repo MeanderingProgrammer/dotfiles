@@ -76,6 +76,11 @@ export AWS_CONFIG_FILE="${XDG_CONFIG_HOME}/aws/config"
 # docker
 export DOCKER_CONFIG="${XDG_CONFIG_HOME}/docker"
 
+# git
+if has "hunk"; then
+    export GIT_PAGER="hunk pager"
+fi
+
 # gpg
 export GNUPGHOME="${XDG_DATA_HOME}/gnupg"
 
