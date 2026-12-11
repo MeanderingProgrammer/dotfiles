@@ -14,7 +14,9 @@ vim.api.nvim_create_autocmd('FileType', {
 vim.api.nvim_create_autocmd('TextYankPost', {
     group = utils.augroup('yank'),
     callback = function()
-        vim.hl.on_yank()
+        -- TODO: remove `on_yank` after update
+        local hl_op = vim.hl.hl_op or vim.hl.on_yank
+        hl_op()
     end,
 })
 
