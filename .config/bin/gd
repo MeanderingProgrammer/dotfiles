@@ -54,7 +54,11 @@ class Commit(str, Enum):
     help="source commit",
 )
 @click.option(
-    "-a", "--all-files", is_flag=True, default=False, help="include lock files"
+    "-a",
+    "--all-files",
+    is_flag=True,
+    default=False,
+    help="include lock files and generated code",
 )
 @click.option("-d", "--debug", is_flag=True, default=False, help="debug command")
 @click.help_option("-h", "--help")
@@ -76,8 +80,6 @@ def cli(name_only: bool, commit: Commit, all_files: bool, debug: bool) -> None:
         args.append(value)
 
     if not all_files:
-        args.append("--")
-        args.append(".")
         lock_files: list[str] = [
             "Cargo.lock",
             "lock.json",
@@ -85,8 +87,13 @@ def cli(name_only: bool, commit: Commit, all_files: bool, debug: bool) -> None:
             "pnpm-lock.yaml",
             "uv.lock",
         ]
-        for file in lock_files:
-            args.append(f":(exclude)*{file}")
+        attributes: list[str] = [
+            "linguist-generated",
+            "linguist-generated=true",
+        ]
+        args.extend(["--", "."])
+        args.extend(f":(exclude,top)*{file}" for file in lock_files)
+        args.extend(f":(exclude,attr:{attribute})" for attribute in attributes)
 
     if debug:
         print(" ".join(args))
