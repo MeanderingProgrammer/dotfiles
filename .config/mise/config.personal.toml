@@ -1,6 +1,6 @@
 [tools]
 coursier = "2.1.24"
-dotnet = "10.0.101"
+dotnet = "11.0.101"
 elixir = "1.19.3-otp-28"
 erlang = "28.1.1"
 gradle = "9.1.0"
